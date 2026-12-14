@@ -1,5 +1,5 @@
 /*
-* (C) Copyright 2025 Nuxeo (http://nuxeo.com/) and others.
+* (C) Copyright 2025-2026 Nuxeo (http://nuxeo.com/) and others.
 *
 * Licensed under the Apache License, Version 2.0 (the "License");
 * you may not use this file except in compliance with the License.
@@ -25,13 +25,15 @@ REPOSITORY = 'nuxeo-gcp-marketplace'
 
 String getYamlVersion(file, path) {
   container('base') {
-    return sh(returnStdout: true, script: "yq read ${file} ${path}").trim()
+    return sh(returnStdout: true, script: "yq '.${path}' ${file}").trim()
   }
 }
 
 void setYamlVersion(file, path, version) {
   container('base') {
-    sh "yq write -i ${file} ${path} ${version}"
+    withEnv(["YAML_VALUE=${version}"]) {
+      sh "yq -i '.${path} = env(YAML_VALUE)' ${file}"
+    }
   }
 }
 
