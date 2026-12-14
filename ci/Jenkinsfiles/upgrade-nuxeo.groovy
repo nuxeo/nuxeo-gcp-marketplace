@@ -1,5 +1,5 @@
 /*
-* (C) Copyright 2025 Nuxeo (http://nuxeo.com/) and others.
+* (C) Copyright 2025-2026 Nuxeo (http://nuxeo.com/) and others.
 *
 * Licensed under the Apache License, Version 2.0 (the "License");
 * you may not use this file except in compliance with the License.
@@ -30,17 +30,29 @@ String getNextReleaseTrack(nuxeoCurrentVersion, nuxeoReleaseVersion, currentRele
     : "${nxUtils.getMajorVersion(version: currentReleaseTrack).toInteger() + 1}.0" // e.g. 2.0
 }
 
+// TODO NXBT-4013: remove the yq v3 support once the builder-base image with yq v4 is propagated
+boolean isYqV4() {
+  return sh(returnStdout: true, script: 'yq --version 2>&1').contains('version v4')
+}
+
 String getYamlValue(file, path) {
   container('base') {
-    return sh(returnStdout: true, script: "yq read ${file} ${path}").trim()
+    def script = isYqV4() ? "yq '.${path}' ${file}" : "yq read ${file} ${path}"
+    return sh(returnStdout: true, script: script).trim()
   }
 }
 
 void setYamlValue(file, path, version) {
   container('base') {
-    sh """
-      yq write -i ${file} ${path} "${version}"
-    """
+    if (isYqV4()) {
+      withEnv(["YAML_VALUE=${version}"]) {
+        sh "yq -i '.${path} = env(YAML_VALUE)' ${file}"
+      }
+    } else {
+      sh """
+        yq write -i ${file} ${path} "${version}"
+      """
+    }
   }
 }
 
