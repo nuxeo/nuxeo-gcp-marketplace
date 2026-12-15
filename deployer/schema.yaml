@@ -1,7 +1,7 @@
 x-google-marketplace:
   schemaVersion: v2
   applicationApiVersion: v1beta1
-  publishedVersion: 2.26-SNAPSHOT
+  publishedVersion: 2.26.1
   publishedVersionMetadata:
     releaseNote: Upgrade Nuxeo Docker image to 2025.30.
     recommended: true
@@ -49,7 +49,6 @@ properties:
       serviceAccount:
         description: >
           Nuxeo deployment service account.
-
         roles:
           - type: Role
             rulesType: PREDEFINED
