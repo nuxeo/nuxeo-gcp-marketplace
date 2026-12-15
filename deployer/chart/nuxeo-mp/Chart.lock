@@ -1,6 +1,6 @@
 dependencies:
 - name: nuxeo
   repository: https://packages.nuxeo.com/repository/helm-releases-public/
-  version: 3.1.25
-digest: sha256:c83708a5c34ba48e8ce19dacb8843538f834d6d8b12b8b56d8ba516b71846629
-generated: "2026-06-17T09:23:19.603783184Z"
+  version: 3.1.26
+digest: sha256:c29e8e166c9d8a63370edeb4f48c0262d5f0ba009a2ee2226ad9a6e472ad4df6
+generated: "2026-12-15T09:22:22.243064443Z"

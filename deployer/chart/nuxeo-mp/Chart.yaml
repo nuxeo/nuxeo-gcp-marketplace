@@ -5,5 +5,5 @@ version: 2.26-SNAPSHOT
 appVersion: 2025.30
 dependencies:
   - name: nuxeo
-    version: 3.1.25
+    version: 3.1.26
     repository: https://packages.nuxeo.com/repository/helm-releases-public/
